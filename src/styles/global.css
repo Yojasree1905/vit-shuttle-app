@@ -1,0 +1,89 @@
+:root {
+  --primary: #8e44ad;
+  --primary-glow: #9b59b6;
+  --secondary: #00ff9d;
+  --secondary-glow: #00ff9d;
+  --dark-bg: #0f0f1e;
+  --dark-card: #1a1a2e;
+  --dark-border: #2d2d4d;
+  --text: #e2e2e2;
+  --text-muted: #a0a0c0;
+  --success: #00ff9d;
+  --danger: #ff3860;
+  --warning: #ffdd57;
+  --info: #3498db;
+  --neon-shadow: 0 0 10px rgba(142, 68, 173, 0.7), 0 0 20px rgba(142, 68, 173, 0.5), 0 0 30px rgba(142, 68, 173, 0.3);
+  --neon-glow: 0 0 5px rgba(0, 255, 157, 0.7), 0 0 10px rgba(0, 255, 157, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 100%);
+  color: var(--text);
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-glow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Leaflet Dark Theme */
+.leaflet-container {
+  background: var(--dark-card);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--dark-card);
+  color: var(--text);
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-tip {
+  background: var(--dark-card);
+}
+
+/* Custom marker styles */
+.location-marker, .shuttle-marker {
+  background: none;
+  border: none;
+}

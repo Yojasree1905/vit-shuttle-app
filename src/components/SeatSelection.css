@@ -1,0 +1,117 @@
+.bus-layout {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(40, 40, 60, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid var(--dark-border);
+}
+
+.bus-outline {
+  background: rgba(30, 30, 50, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  border: 1px solid var(--dark-border);
+}
+
+.driver-cabin {
+  background: var(--dark-border);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.seat {
+  background: rgba(50, 50, 70, 0.8);
+  border: 2px solid var(--dark-border);
+  border-radius: 5px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.seat.available:hover {
+  border-color: var(--primary);
+  background: rgba(142, 68, 173, 0.2);
+  transform: scale(1.05);
+}
+
+.seat.selected {
+  background: var(--secondary);
+  color: var(--dark-bg);
+  border-color: var(--secondary);
+  box-shadow: var(--neon-glow);
+}
+
+.seat.occupied {
+  background: #6c757d;
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.seat-legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.available-color {
+  background: rgba(50, 50, 70, 0.8);
+  border: 2px solid var(--dark-border);
+}
+
+.selected-color {
+  background: var(--secondary);
+  box-shadow: var(--neon-glow);
+}
+
+.occupied-color {
+  background: #6c757d;
+}
+
+@media (max-width: 768px) {
+  .seats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .seat-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

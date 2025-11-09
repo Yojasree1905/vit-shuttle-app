@@ -1,0 +1,213 @@
+.ticket-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* Travel Status Banner */
+.travel-status-banner {
+  background: linear-gradient(145deg, rgba(50, 50, 70, 0.6), rgba(40, 40, 60, 0.4));
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  border: 2px solid rgba(142, 68, 173, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.travel-status-banner.completed {
+  border-color: var(--secondary);
+  background: linear-gradient(145deg, rgba(0, 255, 157, 0.15), rgba(0, 255, 157, 0.05));
+  box-shadow: 0 0 25px rgba(0, 255, 157, 0.3);
+}
+
+.travel-status-banner.in-progress {
+  border-color: var(--primary);
+  background: linear-gradient(145deg, rgba(142, 68, 173, 0.15), rgba(142, 68, 173, 0.05));
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status-content i {
+  font-size: 40px;
+}
+
+.travel-status-banner.completed .status-content i {
+  color: var(--secondary);
+  animation: checkPulse 2s ease-in-out infinite;
+}
+
+@keyframes checkPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.travel-status-banner.in-progress .status-content i {
+  color: var(--primary);
+}
+
+.status-content strong {
+  display: block;
+  font-size: 18px;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.status-content p {
+  margin: 0;
+  color: rgba(200, 200, 220, 0.8);
+  font-size: 14px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge-large {
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.status-badge-large.completed {
+  background: var(--secondary);
+  color: var(--dark-bg);
+  box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+}
+
+.status-badge-large.in-progress {
+  background: rgba(142, 68, 173, 0.3);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.ticket {
+  background: linear-gradient(135deg, var(--dark-card) 0%, #1e1e3a 100%);
+  border: 1px solid var(--dark-border);
+  border-radius: 12px;
+  padding: 25px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.ticket::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: var(--neon-glow);
+}
+
+.ticket-header {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--secondary);
+}
+
+.ticket-header h2 {
+  margin-bottom: 10px;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ticket-details p {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.ticket-details strong {
+  color: var(--text-muted);
+}
+
+.ticket-qr {
+  text-align: center;
+  margin: 20px 0;
+  color: var(--text-muted);
+}
+
+.ticket-qr i {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.ticket-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 20px;
+  border-top: 1px solid var(--dark-border);
+  padding-top: 15px;
+}
+
+.map-container {
+  border-radius: 12px;
+  overflow: hidden;
+  height: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--dark-border);
+}
+
+@media (max-width: 768px) {
+  .ticket-container {
+    grid-template-columns: 1fr;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+
+  .travel-status-banner {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .status-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ticket-details {
+    grid-template-columns: 1fr;
+  }
+}

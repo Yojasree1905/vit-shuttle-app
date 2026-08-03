@@ -294,14 +294,4 @@ npm install
 - Verify internet connection for map tiles
 - Check browser console for errors
 
-## License
-
-MIT License - feel free to use this project for educational purposes.
-
-## Contributors
-
-Built for VIT students by the community.
-
-## Support
-
-For issues or questions, please create an issue in the repository or contact shuttle@vit.ac.in
+ 

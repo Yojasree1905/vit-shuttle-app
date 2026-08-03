@@ -42,14 +42,20 @@ const Profile = ({ setActiveModule, setTicketData }) => {
         console.error('Error code:', error.code);
         console.error('Error message:', error.message);
         
-        // If index error, show helpful message
-        if (error.code === 'failed-precondition') {
-          setError('Database index required. Click the link in browser console to create it, then refresh.');
-          console.error('INDEX REQUIRED! Click the link in the console to create it.');
-        } else {
-          setError(`Error: ${error.message}`);
-        }
-        setLoading(false);
+        // Fallback for missing composite index: query without orderBy, sort in memory
+        const fallbackQ = query(
+          collection(db, 'transactions'),
+          where('userId', '==', currentUser.uid)
+        );
+        onSnapshot(fallbackQ, (snapshot) => {
+          const txns = snapshot.docs
+            .map(doc => ({ id: doc.id, ...doc.data() }))
+            .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+            .slice(0, 50);
+          setTransactions(txns);
+          calculatePopularRoutes(txns);
+          setLoading(false);
+        });
       }
     );
 

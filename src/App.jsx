@@ -11,7 +11,6 @@ import Tracking from './components/Tracking';
 import Profile from './components/Profile';
 import Analytics from './components/Analytics';
 import CreditTopup from './components/CreditTopup';
-import DebugTransactions from './components/DebugTransactions';
 import './styles/global.css';
 import './App.css';
 
@@ -76,8 +75,6 @@ function AppContent() {
           {activeModule === 'analytics' && <Analytics />}
           
           {activeModule === 'topup' && <CreditTopup />}
-          
-          {activeModule === 'debug' && <DebugTransactions />}
         </div>
       </div>
 

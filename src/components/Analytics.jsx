@@ -185,7 +185,7 @@ const Analytics = () => {
                 <span>
                   <i className="fas fa-rupee-sign"></i> ₹{booking.amount}
                 </span>
-                <span className="payment-badge payment-{booking.paymentMethod}">
+                <span className={`payment-badge payment-${booking.paymentMethod}`}>
                   {booking.paymentMethod}
                 </span>
               </div>

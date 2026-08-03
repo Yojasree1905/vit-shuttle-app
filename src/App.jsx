@@ -11,6 +11,7 @@ import Tracking from './components/Tracking';
 import Profile from './components/Profile';
 import Analytics from './components/Analytics';
 import CreditTopup from './components/CreditTopup';
+import AIAssistantModal from './components/AIAssistantModal';
 import './styles/global.css';
 import './App.css';
 
@@ -77,6 +78,8 @@ function AppContent() {
           {activeModule === 'topup' && <CreditTopup />}
         </div>
       </div>
+
+      <AIAssistantModal />
 
       <footer>
         <div className="container">
